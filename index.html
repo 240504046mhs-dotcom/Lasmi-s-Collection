@@ -1,0 +1,65 @@
+<!-- Logika JavaScript -->
+<script>
+    // URL Google Apps Script dan Nomor WhatsApp Admin
+    const API_URL = "https://script.google.com/macros/s/AKfycbxAIUdTazcwM2PWcNi_FjpOSGKsQpurTLRHPiU6TdIfLUMmQz7t-Ilm-mTh54tRw8Rh/exec";
+    const WA_ADMIN = "6287898285714";
+
+    let keranjang = [];
+
+    function tambah(nama, harga) {
+        keranjang.push({nama, harga});
+        tampilkan();
+    }
+
+    function tampilkan() {
+        let daftar = document.getElementById("daftar");
+        let total = 0;
+
+        daftar.innerHTML = "";
+
+        keranjang.forEach((item, index) => {
+            total += item.harga;
+
+            daftar.innerHTML += `
+                <p>${item.nama} - Rp${item.harga.toLocaleString("id-ID")}
+                <button onclick="hapus(${index})">Hapus</button></p>
+            `;
+        });
+
+        if (keranjang.length === 0) {
+            daftar.innerHTML = "<p>Keranjang masih kosong.</p>";
+        }
+
+        document.getElementById("total").innerText =
+            "Total: Rp" + total.toLocaleString("id-ID");
+    }
+
+    function hapus(index) {
+        keranjang.splice(index, 1);
+        tampilkan();
+    }
+
+    function pesan() {
+        if (keranjang.length === 0) {
+            alert("Silakan pilih produk terlebih dahulu!");
+            return;
+        }
+
+        let pesanWA = "Halo Lasmi's Collection, saya ingin memesan:\n";
+        let total = 0;
+
+        keranjang.forEach(item => {
+            pesanWA += "- " + item.nama + " Rp" +
+                item.harga.toLocaleString("id-ID") + "\n";
+            total += item.harga;
+        });
+
+        pesanWA += "\nTotal: Rp" + total.toLocaleString("id-ID");
+
+        window.open(
+            "https://wa.me/" + WA_ADMIN +
+            "?text=" + encodeURIComponent(pesanWA),
+            "_blank"
+        );
+    }
+</script>
